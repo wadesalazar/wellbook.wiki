@@ -68,7 +68,7 @@ stored as inputformat 'com.github.randerzander.SequenceFileKeyValueInputFormat'
 outputformat 'org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat'
 location '/user/hdfs/wellbook/las_seq';
 
-select transform(filename, text) using 'las_metadata.py' from stage;
+select transform(filename, text) using 'python2.7 las_metadata.py' from stage;
 
 select transform(filename, text) using 'las_metadata.py' as error,filename,file_no,log_name,block,mnemonic,uom,description
 
