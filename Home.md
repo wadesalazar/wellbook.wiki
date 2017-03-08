@@ -56,7 +56,7 @@ cat ~/las_raw/17810-CBL.las | python2.7 las_readings.py filename,file_no,log_nam
 
 Check Hive & Sequence Files
 ---
-!connect jdbc:hive2://<server-ip>:10000/default
+!connect jdbc:hive2://server-ip:10000/default
 
 drop table if exists stage;
 create external table stage(filename string, text string)
