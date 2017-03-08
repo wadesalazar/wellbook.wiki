@@ -67,4 +67,4 @@ location '/user/hdfs/wellbook/las_seq';
 
 select transform(filename, text) using 'python las_metadata.py' as error,filename,file_no,log_name,block,mnemonic,uom,description from stage LIMIT 10
 
-
+select transform(filename, text) using 'python las_readings.py' as filename,file_no,log_name,step_type,step,mnemonic,uom,reading from stage LIMIT 1
