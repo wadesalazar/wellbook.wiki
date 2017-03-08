@@ -53,9 +53,8 @@ Check python scripts
 
 cat ~/las_raw/17810-CBL.las | python2.7 las_readings.py filename,file_no,log_name,step_type,step,mnemonic,uom,reading las
 
-Check Hive & Sequence Files
 
-! Remember that the scripts are setup to execute within the pyenv 
+Check Hive & Sequence Files
 ---
 !connect jdbc:hive2://<server-ip>:10000/default
 
