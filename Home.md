@@ -68,3 +68,10 @@ location '/user/hdfs/wellbook/las_seq';
 select transform(filename, text) using 'python las_metadata.py' as error,filename,file_no,log_name,block,mnemonic,uom,description from stage LIMIT 10
 
 select transform(filename, text) using 'python las_readings.py' as filename,file_no,log_name,step_type,step,mnemonic,uom,reading from stage LIMIT 1
+
+from (
+  select transform(filename, text) using 'python las_readings.py' as error,filename,file_no,log_name,step_type,step,mnemonic,uom,reading from stage LIMIT 100) source
+select error,filename,file_no,log_name,step_type,step,mnemonic,uom,reading where error = ''
+
+hive -f job.hql -hiveconf SCRIPT=las_readings.py -hiveconf COLUMNS=filename,file_no,log_name,step_type,step,mnemonic,uom,reading -hiveconf SOURCE=/user/dev/wellbook/las_seq -hiveconf TARGET=log_readings
+
