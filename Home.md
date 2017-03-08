@@ -53,9 +53,6 @@ Check python scripts
 
 cat ~/las_raw/17810-CBL.las | python2.7 las_readings.py filename,file_no,log_name,step_type,step,mnemonic,uom,reading las
 
-cat /datadisks/disk9/production/production_2 | python2.7 ~/wellbook/etl/hive/production.py file_no,perfs,spacing,total_depth,pool,date,days,bbls_oil,runs,bbls_water,mcd_prod,mcf_sold,vent_flare
-
-
 Check Hive & Sequence Files
 
 ! Remember that the scripts are setup to execute within the pyenv 
@@ -68,11 +65,6 @@ stored as inputformat 'com.github.randerzander.SequenceFileKeyValueInputFormat'
 outputformat 'org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat'
 location '/user/hdfs/wellbook/las_seq';
 
-select transform(filename, text) using 'python2.7 las_metadata.py' from stage;
-
-select transform(filename, text) using 'python2.7 las_metadata.py' as error,filename,file_no,log_name,block,mnemonic,uom,description
+select transform(filename, text) using 'python las_metadata.py' as error,filename,file_no,log_name,block,mnemonic,uom,description from stage LIMIT 10
 
 
-hive -f ~/wellbook/ddl/log_metadata.ddl
-
-hive -f wellbook/etl/job.hql -hiveconf SCRIPT=production.py -hiveconf COLUMNS=file_no,perfs,spacing,total_depth,pool,caldate,days,bbls_oil,runs,bbls_water,mcd_prod,mcf_sold,vent_flare -hiveconf SOURCE=/user/cluster-admin/wellbook/production_seq -hiveconf TARGET=production
