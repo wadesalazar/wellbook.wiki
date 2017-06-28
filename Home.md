@@ -31,7 +31,8 @@ sudo cp recordhelper.py /usr/lib64/python2.7/site-packages
 Build Hive Custom InputFormat
 ------------------------------------------------------------------------
 git clone https://github.com/randerzander/SequenceFileKeyValueInputFormat
-run mvn package to build
+
+mvn package
 
 ------------------------------------------------------------------------
 Install Mahout
