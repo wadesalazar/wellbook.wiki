@@ -46,8 +46,11 @@ mahout seqdirectory -i wellbook/production_raw -o wellbook/production_seq -prefi
 Install Maven
 ------------------------------------------------------------------------
 cd /tmp
+
 wget http://www-eu.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+
 tar -xf apache-maven-3.3.9-bin.tar.gz
+
 mv apache-maven-3.3.9 /usr/share/maven
 
 ------------------------------------------------------------------------
