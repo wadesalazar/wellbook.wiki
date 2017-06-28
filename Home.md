@@ -22,7 +22,9 @@ pip install virtualenv
 Build Portable Virtual Env ( this is packaged & distributed with MR jobs ) 
 ------------------------------------------------------------------------
 virtualenv ~/wellbook/pyenv
+
 sudo cp las.py /usr/lib64/python2.7/site-packages
+
 sudo cp recordhelper.py /usr/lib64/python2.7/site-packages
 
 ------------------------------------------------------------------------
@@ -36,10 +38,6 @@ Install Mahout
 ------------------------------------------------------------------------
 yum install mahout
 sudo ln -sfn /usr/hdp/2.4.2.0-258/mahout /usr/hdp/current/mahout-client
-
-
-#test Mahout
-mahout seqdirectory -i wellbook/las_raw -o wellbook/las_seq -prefix __key -ow
 
 mahout seqdirectory -i wellbook/production_raw -o wellbook/production_seq -prefix __key -ow
 
