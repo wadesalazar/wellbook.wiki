@@ -15,7 +15,7 @@ Python needs to be 2.7
 wget https://www.python.org/ftp/python/2.7.12/Python-2.7.12.tgz
 
 yum install python-pip
-
+pip install pyquery numpy scipy scikit-learn
 pip install virtualenv
 
 ------------------------------------------------------------------------
@@ -25,8 +25,10 @@ virtualenv ~/wellbook/pyenv
 sudo cp las.py /usr/lib64/python2.7/site-packages
 sudo cp recordhelper.py /usr/lib64/python2.7/site-packages
 
-Create SequenceFile format
-git clone https://github.com/Esri/spatial-framework-for-hadoop
+------------------------------------------------------------------------
+Build Hive Custom InputFormat
+------------------------------------------------------------------------
+git clone https://github.com/randerzander/SequenceFileKeyValueInputFormat
 run mvn package to build
 
 ------------------------------------------------------------------------
